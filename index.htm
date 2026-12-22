@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAQI AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:230px;background:#11182b;padding:25px 16px}
+.logo{font-size:27px;font-weight:bold;color:#8b9cff;margin-bottom:35px}
+nav button{width:100%;padding:14px;margin:5px 0;background:transparent;color:#cbd5e1;border:0;border-radius:9px;text-align:left;cursor:pointer}
+nav button:hover,nav button.active{background:#263452;color:white}
+main{flex:1;padding:35px;min-width:0}
+h1{font-size:32px;margin-bottom:8px}
+.sub{color:#9ca9c2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:30px 0}
+.card{background:#172139;border:1px solid #2c3b5b;padding:22px;border-radius:14px}
+.card h3{margin:0 0 12px}
+.card p{color:#aab6ce;font-size:14px}
+.panel{background:#172139;padding:24px;border-radius:15px;border:1px solid #2c3b5b}
+textarea{width:100%;height:120px;background:#0c1428;color:white;border:1px solid #394b70;border-radius:10px;padding:14px;font-size:15px;resize:vertical}
+button.generate{background:#6578f5;color:white;border:0;padding:13px 22px;border-radius:9px;margin-top:12px;cursor:pointer}
+#result{margin-top:18px;white-space:pre-wrap;color:#cbd5e1}
+@media(max-width:650px){.app{display:block}aside{width:100%}nav{display:flex;flex-wrap:wrap}nav button{width:auto}main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="logo">✦ SAQI AI</div>
+<nav>
+<button class="active" onclick="show('Home',this)">⌂ Home</button>
+<button onclick="show('AI Chat',this)">✦ AI Chat</button>
+<button onclick="show('Image Generator',this)">▧ Image Generator</button>
+<button onclick="show('Video Generator',this)">▶ Video Generator</button>
+<button onclick="show('Content Writer',this)">✎ Content Writer</button>
+<button onclick="show('Prompt Generator',this)">✧ Prompt Generator</button>
+</nav>
+</aside>
+<main>
+<h1 id="heading">Welcome to SAQI AI</h1>
+<p class="sub">Your All-in-One Artificial Intelligence Platform</p>
+<div class="cards">
+<div class="card"><h3>✦ AI Chat</h3><p>Chat with AI assistants.</p></div>
+<div class="card"><h3>▧ AI Images</h3><p>Create amazing images.</p></div>
+<div class="card"><h3>▶ AI Videos</h3><p>Explore AI video creation.</p></div>
+<div class="card"><h3>✎ AI Writer</h3><p>Generate creative content.</p></div>
+</div>
+<div class="panel">
+<h2 id="toolTitle">Start creating with SAQI AI</h2>
+<p class="sub" id="description">Choose an AI tool from the sidebar.</p>
+<textarea id="prompt" placeholder="Write your prompt here..."></textarea>
+<br>
+<button class="generate" onclick="generate()">Generate</button>
+<div id="result"></div>
+</div>
+</main>
+</div>
+<script>
+function show(name,button){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('heading').innerText=name;
+document.getElementById('toolTitle').innerText=name;
+document.getElementById('description').innerText='Describe what you want to create with '+name+'.';
+document.getElementById('result').innerText='';
+}
+function generate(){
+let p=document.getElementById('prompt').value.trim();
+if(!p){document.getElementById('result').innerText='Please enter your prompt first.';return;}
+document.getElementById('result').innerText='Your prompt has been received. Connect an AI model to enable generation.';
+}
+</script>
+</body>
+</html>
