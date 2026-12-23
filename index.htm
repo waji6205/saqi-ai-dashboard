@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WAJI AI</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
@@ -19,18 +21,29 @@ h1{font-size:32px;margin-bottom:8px}
 .card,.panel{background:#172139;border:1px solid #2c3b5b;padding:22px;border-radius:14px}
 .card p{color:#aab6ce;font-size:14px}
 textarea{width:100%;height:150px;background:#0c1428;color:white;border:1px solid #394b70;border-radius:10px;padding:14px;font-size:15px;resize:vertical}
+select{width:100%;padding:13px;margin:10px 0 18px;background:#0c1428;color:white;border:1px solid #394b70;border-radius:9px;font-size:15px}
+label{display:block;margin-top:18px;color:#cbd5e1;font-weight:bold}
 button.generate{background:#6578f5;color:white;border:0;padding:13px 22px;border-radius:9px;margin-top:12px;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 #result{margin-top:18px;white-space:pre-wrap;color:#cbd5e1}
 audio{display:block;width:100%;margin-top:18px}
 .download{display:inline-block;margin-top:15px;color:#aabaff}
-@media(max-width:650px){.app{display:block}aside{width:100%}nav{display:flex;flex-wrap:wrap}nav button{width:auto}main{padding:20px}}
+@media(max-width:650px){
+.app{display:block}
+aside{width:100%}
+nav{display:flex;flex-wrap:wrap}
+nav button{width:auto}
+main{padding:20px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside>
 <div class="logo">✦ WAJI AI</div>
+
 <nav>
 <button onclick="showTool('Home',this)">⌂ Home</button>
 <button class="active" onclick="showTool('Voice Generator',this)">🎙 Voice Generator</button>
@@ -47,118 +60,197 @@ audio{display:block;width:100%;margin-top:18px}
 <p class="sub">Your All-in-One Artificial Intelligence Platform</p>
 
 <div class="cards">
-<div class="card"><h3>🎙 AI Voice</h3><p>Generate realistic AI voice.</p></div>
-<div class="card"><h3>▧ AI Images</h3><p>Create amazing images.</p></div>
-<div class="card"><h3>▶ AI Videos</h3><p>Explore AI video creation.</p></div>
-<div class="card"><h3>✎ AI Writer</h3><p>Generate creative content.</p></div>
+<div class="card">
+<h3>🎙 AI Voice</h3>
+<p>Generate realistic AI voice.</p>
+</div>
+
+<div class="card">
+<h3>▧ AI Images</h3>
+<p>Create amazing images.</p>
+</div>
+
+<div class="card">
+<h3>▶ AI Videos</h3>
+<p>Explore AI video creation.</p>
+</div>
+
+<div class="card">
+<h3>✎ AI Writer</h3>
+<p>Generate creative content.</p>
+</div>
 </div>
 
 <div class="panel">
+
 <h2 id="toolTitle">Voice Generator</h2>
-<p class="sub" id="description">Write your text and generate an AI voice.</p>
+
+<p class="sub" id="description">
+Write your text and generate an AI voice.
+</p>
+
 <label for="voiceSelect">Choose Your USA Voice</label>
 
 <select id="voiceSelect">
-  <optgroup label="Female Voices">
-    <option value="af_heart">Heart</option>
-    <option value="af_bella">Bella</option>
-    <option value="af_nicole">Nicole</option>
-    <option value="af_sarah">Sarah</option>
-    <option value="af_nova">Nova</option>
-    <option value="af_jessica">Jessica</option>
-  </optgroup>
 
-  <optgroup label="Male Voices">
-    <option value="am_adam">Adam</option>
-    <option value="am_michael">Michael</option>
-    <option value="am_eric">Eric</option>
-    <option value="am_onyx">Onyx</option>
-    <option value="am_liam">Liam</option>
-  </optgroup>
-</select><textarea id="prompt" placeholder="Type your English text here..."></textarea>
+<optgroup label="American Female Voices">
+<option value="af_heart">Heart</option>
+<option value="af_alloy">Alloy</option>
+<option value="af_aoede">Aoede</option>
+<option value="af_bella">Bella</option>
+<option value="af_jessica">Jessica</option>
+<option value="af_kore">Kore</option>
+<option value="af_nicole">Nicole</option>
+<option value="af_nova">Nova</option>
+<option value="af_river">River</option>
+<option value="af_sarah">Sarah</option>
+<option value="af_sky">Sky</option>
+</optgroup>
+
+<optgroup label="American Male Voices">
+<option value="am_adam">Adam</option>
+<option value="am_echo">Echo</option>
+<option value="am_eric">Eric</option>
+<option value="am_fenrir">Fenrir</option>
+<option value="am_liam">Liam</option>
+<option value="am_michael">Michael</option>
+<option value="am_onyx">Onyx</option>
+<option value="am_puck">Puck</option>
+<option value="am_santa">Santa</option>
+</optgroup>
+
+</select>
+
+<textarea id="prompt" placeholder="Type your English text here..."></textarea>
+
 <br>
-<button class="generate" id="generateBtn" onclick="generate()">Generate Voice</button>
+
+<button class="generate" id="generateBtn" onclick="generate()">
+Generate Voice
+</button>
+
 <div id="result"></div>
+
 <audio id="audioPlayer" controls hidden></audio>
-<a id="downloadLink" class="download" download="waji-ai-voice.wav" hidden>Download Voice (WAV)</a>
+
+<a id="downloadLink" class="download" download="waji-ai-voice.wav" hidden>
+Download Voice (WAV)
+</a>
+
 </div>
 </main>
 </div>
 
 <script>
+
 const API_URL = "https://rehab-crops-carriers-sudden.trycloudflare.com/voice";
+
 let currentTool = "Voice Generator";
 let audioURL = null;
 
 function showTool(name,button){
- currentTool = name;
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- document.getElementById('heading').innerText = name;
- document.getElementById('toolTitle').innerText = name;
- document.getElementById('description').innerText =
- name === "Voice Generator"
- ? "Write your text and generate an AI voice."
- : "This AI tool is not connected yet. Voice Generator is ready.";
- document.getElementById('result').innerText = "";
- document.getElementById('audioPlayer').hidden = true;
- document.getElementById('downloadLink').hidden = true;
- document.getElementById('generateBtn').innerText =
- name === "Voice Generator" ? "Generate Voice" : "Generate";
+
+currentTool = name;
+
+document.querySelectorAll('nav button').forEach(b=>{
+b.classList.remove('active');
+});
+
+button.classList.add('active');
+
+document.getElementById('heading').innerText = name;
+document.getElementById('toolTitle').innerText = name;
+
+document.getElementById('description').innerText =
+name === "Voice Generator"
+? "Write your text and generate an AI voice."
+: "This AI tool is not connected yet. Voice Generator is ready.";
+
+document.getElementById('result').innerText = "";
+document.getElementById('audioPlayer').hidden = true;
+document.getElementById('downloadLink').hidden = true;
+
+document.getElementById('generateBtn').innerText =
+name === "Voice Generator" ? "Generate Voice" : "Generate";
+
 }
 
 async function generate(){
- const text = document.getElementById('prompt').value.trim();
- const result = document.getElementById('result');
- const btn = document.getElementById('generateBtn');
 
- if(!text){
-  result.innerText = "Please enter your text first.";
-  return;
- }
+const text = document.getElementById('prompt').value.trim();
 
- if(currentTool !== "Voice Generator"){
-  result.innerText = "This tool is not connected yet. Please select Voice Generator.";
-  return;
- }
+const voice = document.getElementById('voiceSelect').value;
 
- btn.disabled = true;
- result.innerText = "Generating your voice. Please wait...";
- document.getElementById('audioPlayer').hidden = true;
- document.getElementById('downloadLink').hidden = true;
+const result = document.getElementById('result');
 
- try{
-  const response = await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({text:text})
-  });
+const btn = document.getElementById('generateBtn');
 
-  if(!response.ok){
-   throw new Error("Server error: " + response.status);
-  }
-
-  const audioBlob = await response.blob();
-
-  if(audioURL) URL.revokeObjectURL(audioURL);
-  audioURL = URL.createObjectURL(audioBlob);
-
-  const player = document.getElementById('audioPlayer');
-  player.src = audioURL;
-  player.hidden = false;
-
-  const download = document.getElementById('downloadLink');
-  download.href = audioURL;
-  download.hidden = false;
-
-  result.innerText = "Your WAJI AI voice is ready!";
- }catch(error){
-  result.innerText = "Voice generation failed: " + error.message +
-  "\nPlease check that your WAJI AI server and Cloudflare tunnel are running.";
- }finally{
-  btn.disabled = false;
- }
+if(!text){
+result.innerText = "Please enter your text first.";
+return;
 }
+
+if(currentTool !== "Voice Generator"){
+result.innerText = "Please select Voice Generator.";
+return;
+}
+
+btn.disabled = true;
+
+result.innerText = "Generating your voice. Please wait...";
+
+document.getElementById('audioPlayer').hidden = true;
+document.getElementById('downloadLink').hidden = true;
+
+try{
+
+const response = await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+text: text,
+voice: voice
+})
+});
+
+if(!response.ok){
+throw new Error("Server error: " + response.status);
+}
+
+const audioBlob = await response.blob();
+
+if(audioURL){
+URL.revokeObjectURL(audioURL);
+}
+
+audioURL = URL.createObjectURL(audioBlob);
+
+const player = document.getElementById('audioPlayer');
+
+player.src = audioURL;
+player.hidden = false;
+
+const download = document.getElementById('downloadLink');
+
+download.href = audioURL;
+download.hidden = false;
+
+result.innerText = "Your WAJI AI voice is ready!";
+
+}catch(error){
+
+result.innerText =
+"Voice generation failed: " + error.message +
+"\nPlease check that your WAJI AI server and Cloudflare tunnel are running.";
+
+}finally{
+
+btn.disabled = false;
+
+}
+
+}
+
 </script>
 </body>
 </html>
