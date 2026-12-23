@@ -56,7 +56,26 @@ audio{display:block;width:100%;margin-top:18px}
 <div class="panel">
 <h2 id="toolTitle">Voice Generator</h2>
 <p class="sub" id="description">Write your text and generate an AI voice.</p>
-<textarea id="prompt" placeholder="Type your English text here..."></textarea>
+<label for="voiceSelect">Choose Your USA Voice</label>
+
+<select id="voiceSelect">
+  <optgroup label="Female Voices">
+    <option value="af_heart">Heart</option>
+    <option value="af_bella">Bella</option>
+    <option value="af_nicole">Nicole</option>
+    <option value="af_sarah">Sarah</option>
+    <option value="af_nova">Nova</option>
+    <option value="af_jessica">Jessica</option>
+  </optgroup>
+
+  <optgroup label="Male Voices">
+    <option value="am_adam">Adam</option>
+    <option value="am_michael">Michael</option>
+    <option value="am_eric">Eric</option>
+    <option value="am_onyx">Onyx</option>
+    <option value="am_liam">Liam</option>
+  </optgroup>
+</select><textarea id="prompt" placeholder="Type your English text here..."></textarea>
 <br>
 <button class="generate" id="generateBtn" onclick="generate()">Generate Voice</button>
 <div id="result"></div>
