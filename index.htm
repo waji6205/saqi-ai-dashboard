@@ -143,7 +143,7 @@ Download Voice (WAV)
 
 <script>
 
-const API_URL = "https://rehab-crops-carriers-sudden.trycloudflare.com/voice";
+const API_URL = "https://batteries-island-insulation-sarah.trycloudflare.com/voice";
 
 let currentTool = "Voice Generator";
 let audioURL = null;
@@ -178,11 +178,8 @@ name === "Voice Generator" ? "Generate Voice" : "Generate";
 async function generate(){
 
 const text = document.getElementById('prompt').value.trim();
-
 const voice = document.getElementById('voiceSelect').value;
-
 const result = document.getElementById('result');
-
 const btn = document.getElementById('generateBtn');
 
 if(!text){
@@ -196,7 +193,6 @@ return;
 }
 
 btn.disabled = true;
-
 result.innerText = "Generating your voice. Please wait...";
 
 document.getElementById('audioPlayer').hidden = true;
@@ -214,7 +210,8 @@ voice: voice
 });
 
 if(!response.ok){
-throw new Error("Server error: " + response.status);
+const errorData = await response.json().catch(()=>null);
+throw new Error(errorData?.error || "Server error: " + response.status);
 }
 
 const audioBlob = await response.blob();
@@ -226,12 +223,10 @@ URL.revokeObjectURL(audioURL);
 audioURL = URL.createObjectURL(audioBlob);
 
 const player = document.getElementById('audioPlayer');
-
 player.src = audioURL;
 player.hidden = false;
 
 const download = document.getElementById('downloadLink');
-
 download.href = audioURL;
 download.hidden = false;
 
